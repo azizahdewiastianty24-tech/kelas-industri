@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern E-Commerce Purchase</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --secondary: #3f37c9;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --success: #4cc9f0;
+      --warning: #f72585;
+      --border-radius: 12px;
+      --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7ff;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--warning));
+      border-radius: 2px;
+    }
+
+    .purchase-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .form-section, .preview-section {
+      flex: 1;
+      min-width: 300px;
+      background: white;
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+    }
+
+    .form-section:hover, .preview-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-section {
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .preview-section {
+      animation: slideInRight 0.8s ease;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: var(--border-radius);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+
+    .input-icon {
+      position: relative;
+    }
+
+    .input-icon i {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: var(--primary-light);
+    }
+
+    button {
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .preview-card {
+      background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);
+      border-radius: var(--border-radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .preview-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+
+    .preview-label {
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .preview-value {
+      font-weight: 600;
+    }
+
+    .total-section {
+      background: var(--dark);
+      color: white;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+    }
+
+    .total-label {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .total-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-proses {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .status-sudah-bayar {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(67, 97, 238, 0.2);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    .success-message {
+      background-color: var(--success);
+      color: white;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .purchase-container {
+        flex-direction: column;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-shopping-cart"></i> Pembelian Produk</h1>
+      <p>Isi formulir berikut untuk melakukan pembelian produk</p>
+    </header>
+
+    <div class="purchase-container">
+      <section class="form-section">
+        <form id="formPembelian">
+          <div class="form-group input-icon">
+            <label for="nama">Nama Barang</label>
+            <input type="text" id="nama" placeholder="Masukkan nama barang">
+            <i class="fas fa-box-open"></i>
+          </div>
+
+          <div class="form-group input-icon">
+            <label for="kode">Kode Barang</label>
+            <input type="text" id="kode" placeholder="Masukkan kode barang">
+            <i class="fas fa-barcode"></i>
+          </div>
+
+          <div class="form-group input-icon">
+            <label for="kategori">Kategori</label>
+            <input type="text" id="kategori" placeholder="Masukkan kategori">
+            <i class="fas fa-tags"></i>
+          </div>
+
+          <div class="form-group input-icon">
+            <label for="harga">Harga Barang (Rp)</label>
+            <input type="number" id="harga" placeholder="Masukkan harga">
+            <i class="fas fa-tag"></i>
+          </div>
+
+          <div class="form-group input-icon">
+            <label for="jumlah">Jumlah Barang</label>
+            <input type="number" id="jumlah" placeholder="Masukkan jumlah" min="1">
+            <i class="fas fa-calculator"></i>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status Pembayaran</label>
+            <select id="status">
+              <option value="proses">Proses Pembayaran</option>
+              <option value="sudah bayar">Sudah Bayar</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="hitungPembelian()">
+            <i class="fas fa-calculator"></i> Hitung Total
+          </button>
+        </form>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Memproses pembelian...</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle"></i> Pembelian berhasil diproses!
+        </div>
+      </section>
+
+      <section class="preview-section">
+        <h2><i class="fas fa-receipt"></i> Ringkasan Pembelian</h2>
+        <p class="subtitle">Detail pembelian Anda akan muncul di sini</p>
+
+        <div class="preview-card" id="previewCard" style="display: none;">
+          <div class="preview-item">
+            <span class="preview-label">Nama Barang:</span>
+            <span class="preview-value" id="previewNama">-</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Kode Barang:</span>
+            <span class="preview-value" id="previewKode">-</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Kategori:</span>
+            <span class="preview-value" id="previewKategori">-</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Harga Satuan:</span>
+            <span class="preview-value" id="previewHarga">Rp 0</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Jumlah:</span>
+            <span class="preview-value" id="previewJumlah">0</span>
+          </div>
+          <div class="preview-item">
+            <span class="preview-label">Status:</span>
+            <span class="preview-value">
+              <span class="status-badge status-proses" id="previewStatus">Proses</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="total-section" id="totalSection" style="display: none;">
+          <div class="total-label">Total Pembayaran</div>
+          <div class="total-amount" id="totalAmount">Rp 0</div>
+        </div>
+
+        <div class="payment-methods" style="margin-top: 2rem; display: none;" id="paymentMethods">
+          <h3><i class="fas fa-credit-card"></i> Metode Pembayaran</h3>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <div style="flex: 1; background: white; padding: 1rem; border-radius: var(--border-radius); text-align: center; cursor: pointer; transition: var(--transition);">
+              <i class="fas fa-credit-card" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+              <p>Kartu Kredit</p>
+            </div>
+            <div style="flex: 1; background: white; padding: 1rem; border-radius: var(--border-radius); text-align: center; cursor: pointer; transition: var(--transition);">
+              <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+              <p>E-Wallet</p>
+            </div>
+            <div style="flex: 1; background: white; padding: 1rem; border-radius: var(--border-radius); text-align: center; cursor: pointer; transition: var(--transition);">
+              <i class="fas fa-university" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+              <p>Transfer Bank</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function hitungPembelian() {
+      // Show loading animation
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('successMessage').style.display = 'none';
+      
+      // Simulate processing delay
+      setTimeout(function() {
+        // Get form values
+        const nama = document.getElementById('nama').value || '-';
+        const kode = document.getElementById('kode').value || '-';
+        const kategori = document.getElementById('kategori').value || '-';
+        const harga = parseInt(document.getElementById('harga').value) || 0;
+        const jumlah = parseInt(document.getElementById('jumlah').value) || 0;
+        const status = document.getElementById('status').value;
+        
+        // Calculate total
+        const total = harga * jumlah;
+        
+        // Format currency
+        const formatter = new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0
+        });
+        
+        // Update preview
+        document.getElementById('previewNama').textContent = nama;
+        document.getElementById('previewKode').textContent = kode;
+        document.getElementById('previewKategori').textContent = kategori;
+        document.getElementById('previewHarga').textContent = formatter.format(harga);
+        document.getElementById('previewJumlah').textContent = jumlah;
+        
+        // Update status badge
+        const statusBadge = document.getElementById('previewStatus');
+        statusBadge.textContent = status === 'proses' ? 'Proses' : 'Sudah Bayar';
+        statusBadge.className = 'status-badge ' + (status === 'proses' ? 'status-proses' : 'status-sudah-bayar');
+        
+        // Update total
+        document.getElementById('totalAmount').textContent = formatter.format(total);
+        
+        // Show preview and total sections
+        document.getElementById('previewCard').style.display = 'block';
+        document.getElementById('totalSection').style.display = 'block';
+        
+        // Show payment methods if status is "proses"
+        if (status === 'proses') {
+          document.getElementById('paymentMethods').style.display = 'block';
+        } else {
+          document.getElementById('paymentMethods').style.display = 'none';
+        }
+        
+        // Hide loading and show success message
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Scroll to preview section for better UX
+        document.querySelector('.preview-section').scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 1500);
+    }
+    
+    // Add input validation
+    document.querySelectorAll('input[type="number"]').forEach(input => {
+      input.addEventListener('input', function() {
+        if (this.value < 0) this.value = 0;
+      });
+    });
+  </script>
+</body>
+</html>

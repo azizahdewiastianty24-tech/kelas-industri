@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kategori Nilai</title>
+</head>
+<body>
+  <h2>Hasil Kategori Nilai</h2>
+  <pre id="output"></pre>
+
+  <script>
+    // Nilai siswa
+    const tugas = 88;
+    const proyek = 78;
+    const uts = 84;
+    const uas = 90;
+
+    // Bobot
+    const bobotTugas = 0.30;
+    const bobotProyek = 0.20;
+    const bobotUTS = 0.25;
+    const bobotUAS = 0.25;
+
+    // Hitung nilai akhir
+    const nilaiAkhir = (
+      tugas * bobotTugas +
+      proyek * bobotProyek +
+      uts * bobotUTS +
+      uas * bobotUAS
+    );
+
+    // Cek kategori tanpa if / ternary
+    const sangatBaik = (nilaiAkhir >= 90);
+    const baik = (nilaiAkhir >= 80) && (nilaiAkhir < 90);
+    const cukup = (nilaiAkhir >= 70) && (nilaiAkhir < 80);
+    const kurang = (nilaiAkhir < 70);
+
+    // Cetak hasil sebagai boolean
+    const output = `
+Nilai Akhir: ${nilaiAkhir.toFixed(2)}
+Apakah Sangat Baik (>= 90)?        ${sangatBaik}
+Apakah Baik (80 - 89.99)?          ${baik}
+Apakah Cukup (70 - 79.99)?         ${cukup}
+Apakah Kurang dari Cukup (< 70)?   ${kurang}
+    `;
+
+    document.getElementById("output").innerText = output;
+  </script>
+</body>
+</html>
